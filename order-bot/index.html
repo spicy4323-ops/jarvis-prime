@@ -1,0 +1,13 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp Order Bot — Demo</title>
+<style>body{margin:0;font-family:system-ui;background:#0a1f14;color:#fff}header{padding:20px;text-align:center;background:#128c4a}h1{margin:0;font-size:24px}.wrap{max-width:520px;margin:auto;padding:14px}.card{background:#123324;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}button{background:#25d366;border:0;padding:10px 14px;border-radius:12px;font-weight:700;font-size:15px}#order{width:100%;padding:16px;font-size:18px;margin-top:12px}.note{text-align:center;opacity:.85;font-size:14px}</style></head>
+<body><header><h1>🟢 WhatsApp Order Bot</h1><div>Dukaan ke order seedha WhatsApp par</div></header><div class="wrap">
+<p class="note">Customer cheez chunta hai, order dukaan ke WhatsApp par aa jata hai. Demo hai — apni dukaan ka naam aur cheezein lag jayengi.</p>
+<div id="items"></div><button id="order" onclick="send()">WhatsApp par Order Bhejein</button></div>
+<script>
+const menu=[["Chicken Burger","Rs 350"],["Zinger Burger","Rs 450"],["French Fries","Rs 200"],["Cold Drink","Rs 100"],["Pizza Medium","Rs 999"]];let cart={};
+menu.forEach((m,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div><b>${m[0]}</b><br>${m[1]}</div><button onclick="add(${i},this)">+ Add</button>`;items.appendChild(d)});
+function add(i,b){cart[i]=(cart[i]||0)+1;b.textContent='✓ '+cart[i]}
+function send(){let lines=Object.keys(cart).map(i=>menu[i][0]+' x'+cart[i]+' ('+menu[i][1]+')');if(!lines.length){alert('Pehle koi cheez chunein');return}
+let msg=encodeURIComponent('Assalam o Alaikum! Mera order:\n'+lines.join('\n')+'\nNaam: \nAddress: ');
+location.href='https://wa.me/923356479493?text='+msg}
+</script></body></html>
