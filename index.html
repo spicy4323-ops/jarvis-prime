@@ -1,0 +1,11 @@
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maya AI</title>
+<style>body{margin:0;font-family:system-ui;background:#0b0614;color:#fff}header{padding:16px;text-align:center;background:linear-gradient(90deg,#ff2e88,#7b2ff7)}h1{margin:0;font-size:26px}#chat{height:62vh;overflow:auto;padding:14px}.m{margin:8px 0;padding:10px 12px;border-radius:14px;max-width:85%}.u{background:#7b2ff7;margin-left:auto}.a{background:#24153d}footer{display:flex;gap:8px;padding:10px}input{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px}button{padding:12px 16px;border:0;border-radius:12px;background:#ff2e88;color:#fff;font-size:16px}</style></head>
+<body><header><h1>💗 Maya AI</h1><div>12 Agents • Voice • Website Builder</div></header><div id="chat"><div class="m a">Assalam o Alaikum Boss! Main Maya hoon. Hukm dein, main kaam karungi.</div></div>
+<footer><button onclick="mic()">🎤</button><input id="t" placeholder="Hukm likhein..." onkeydown="if(event.key=='Enter')send()"><button onclick="send()">Bhejein</button></footer>
+<script>
+const chat=document.getElementById('chat'),t=document.getElementById('t');let hist=[];
+function add(s,c){let d=document.createElement('div');d.className='m '+c;d.textContent=s;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function send(){let q=t.value.trim();if(!q)return;t.value='';add(q,'u');let w=add('Maya soch rahi hai...','a');
+try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('Tum Maya AI ho, Boss ki assistant. Roman Urdu mein chhota jawab do. Sawal: '+q));let s=await r.text();w.textContent=s;let u=new SpeechSynthesisUtterance(s);u.lang='ur-PK';speechSynthesis.speak(u)}catch(e){w.textContent='Net slow hai Boss, dobara bhejein.'}}
+function mic(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('Mic is browser mein nahi chalta');return}let r=new R();r.lang='ur-PK';r.onresult=e=>{t.value=e.results[0][0].transcript;send()};r.start()}
+</script></body></html>
